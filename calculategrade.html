@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grade Calculator — Hnin Hnin</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .calc-card {
+      background: rgba(255,255,255,0.05);
+      padding: 24px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+    .calc-card input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 80px;
+      text-align: center;
+      margin: 8px 0;
+    }
+    .btn-calc {
+      background: #60a5fa;
+      color: #052035;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-calc:hover {
+      background: #7c3aed;
+      transform: translateY(-3px);
+      color: #fff;
+    }
+    #gradeResult {
+      margin-top: 16px;
+      font-size: 18px;
+      color: #60a5fa;
+      min-height: 24px;
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Header -->
+    <header class="banner-card">
+      <div class="banner-avatar">HH</div>
+      <h1>Khaing Hnin</h1>
+      <p class="lead">ID: 240702402432</p>
+      <p>Check out my Grade Calculator app — fun and interactive!</p>
+    </header>
+
+    <!-- Calculator Card -->
+    <main class="calc-card">
+      <p>Enter your score to find your grade:</p>
+      <input type="number" id="score" placeholder="0-100">
+      <br>
+      <button class="btn-calc" onclick="calculateGrade()">Get Grade 🎓</button>
+      <p id="gradeResult"></p>
+    </main>
+
+    <footer style="margin-top:20px;text-align:center;">
+      <a href="index.html" style="color:#60a5fa;font-weight:600;text-decoration:none;">⬅ Back to Home</a>
+    </footer>
+
+  </div>
+
+  <script>
+    function calculateGrade() {
+      const score = parseInt(document.getElementById("score").value);
+      let grade = "";
+      if(isNaN(score) || score < 0 || score > 100){
+        grade = "⚠️ Please enter a valid score (0-100)";
+      } else if(score >= 80) grade = "A";
+      else if(score >= 70) grade = "B";
+      else if(score >= 60) grade = "C";
+      else if(score >= 50) grade = "D";
+      else grade = "F";
+      document.getElementById("gradeResult").textContent = grade ? `Your grade is: ${grade}` : "";
+    }
+  </script>
+</body>
+</html>

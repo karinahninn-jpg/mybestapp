@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Change Calculator — Hnin Hnin</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .calc-card {
+      background: rgba(255,255,255,0.05);
+      padding: 24px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+    .calc-card input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 120px;
+      text-align: center;
+      margin: 8px 5px;
+    }
+    .btn-calc {
+      background: #60a5fa;
+      color: #052035;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-calc:hover {
+      background: #7c3aed;
+      transform: translateY(-3px);
+      color: #fff;
+    }
+    #changeResult {
+      margin-top: 16px;
+      font-size: 18px;
+      color: #60a5fa;
+      min-height: 24px;
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Header -->
+    <header class="banner-card">
+      <div class="banner-avatar">HH</div>
+      <h1>Khaing Hnin</h1>
+      <p class="lead">ID: 240702402432</p>
+      <p>Calculate the exact change with my interactive app!</p>
+    </header>
+
+    <!-- Change Calculator Card -->
+    <main class="calc-card">
+      <p>Enter total price and amount paid:</p>
+      <input type="number" id="price" placeholder="Total Price">
+      <input type="number" id="paid" placeholder="Amount Paid">
+      <br>
+      <button class="btn-calc" onclick="calculateChange()">Calculate 💰</button>
+      <p id="changeResult"></p>
+    </main>
+
+    <footer style="margin-top:20px;text-align:center;">
+      <a href="index.html" style="color:#60a5fa;font-weight:600;text-decoration:none;">⬅ Back to Home</a>
+    </footer>
+
+  </div>
+
+  <script>
+    function calculateChange() {
+      const price = parseFloat(document.getElementById("price").value);
+      const paid = parseFloat(document.getElementById("paid").value);
+      const result = document.getElementById("changeResult");
+      if(isNaN(price) || isNaN(paid)){
+        result.textContent = "⚠️ Please enter valid numbers!";
+      } else if(paid < price){
+        result.textContent = "⚠️ Amount paid is less than price!";
+      } else {
+        const change = (paid - price).toFixed(2);
+        result.textContent = `💵 Change: ${change}`;
+      }
+    }
+  </script>
+</body>
+</html>
